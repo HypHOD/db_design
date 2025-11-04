@@ -465,7 +465,117 @@
       </div>
       <!--End row-->
 
+      <!-- 图书管理显示部分 - 插入在第一个地方 -->
+      <div class="row">
+        <div class="col-md-12">
+          <div class="white-box">
+            <h2 class="header-title">图书管理</h2>
+            
+            <!-- 图书统计信息 -->
+            <div class="row">
+              <div class="col-md-3 col-sm-6">
+                <div class="info-box-main">
+                  <div class="info-stats">
+                    <p>{{ book_stats.total_books }}</p>
+                    <span>总图书数</span>
+                  </div>
+                  <div class="info-icon text-primary">
+                    <i class="mdi mdi-book"></i>
+                  </div>
+                  <div class="info-box-progress">
+                    <div class="progress">
+                      <div class="progress-bar progress-bar-primary" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                        aria-valuemax="100" style="width: 100%;">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-6">
+                <div class="info-box-main">
+                  <div class="info-stats">
+                    <p>{{ book_stats.borrowed_books }}</p>
+                    <span>已借出</span>
+                  </div>
+                  <div class="info-icon text-warning">
+                    <i class="mdi mdi-book-arrow-right"></i>
+                  </div>
+                  <div class="info-box-progress">
+                    <div class="progress">
+                      <div class="progress-bar progress-bar-warning" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                        aria-valuemax="100" style="width: 100%;">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3 col-sm-6">
+                <div class="info-box-main">
+                  <div class="info-stats">
+                    <p>{{ book_stats.available_books }}</p>
+                    <span>可借阅</span>
+                  </div>
+                  <div class="info-icon text-success">
+                    <i class="mdi mdi-book-check"></i>
+                  </div>
+                  <div class="info-box-progress">
+                    <div class="progress">
+                      <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="100" aria-valuemin="0"
+                        aria-valuemax="100" style="width: 100%;">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
+            <!-- 图书列表表格 -->
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>书名</th>
+                    <th>ISBN</th>
+                    <th>出版社</th>
+                    <th>出版年份</th>
+                    <th>版本</th>
+                    <th>状态</th>
+                    <th>借阅人</th>
+                    <th>应还日期</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for book in books %}
+                  <tr>
+                    <td>{{ book.id }}</td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.isbn }}</td>
+                    <td>{{ book.publisher }}</td>
+                    <td>{{ book.year }}</td>
+                    <td>{{ book.edition }}</td>
+                    <td>
+                      {% if book.status == '已借出' %}
+                      <span class="label label-warning">{{ book.status }}</span>
+                      {% else %}
+                      <span class="label label-success">{{ book.status }}</span>
+                      {% endif %}
+                    </td>
+                    <td>{{ book.borrower }}</td>
+                    <td>{{ book.due_date }}</td>
+                  </tr>
+                  {% empty %}
+                  <tr>
+                    <td colspan="9" class="text-center">暂无图书数据</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 结束图书管理显示部分 -->
 
       <!--Start row-->
       <div class="row">

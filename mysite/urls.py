@@ -20,6 +20,7 @@ from django.urls import path
 from app1 import views
 
 urlpatterns = [
+    #在这里添加路由映射
     path("admin/", admin.site.urls),
     path("",views.login),
     path("login/",views.login),
